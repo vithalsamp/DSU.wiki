@@ -21,7 +21,7 @@ Check if any hive database already created using show databases command:
 
 `create database dsu;`
 
-_Note: Try to create unique database. something like DSU_<your-name>
+_Note: Try to create unique database. something like DSU_yourname
 
 ## Connect to database
 You must connect to database that you created in previous step
