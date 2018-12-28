@@ -17,7 +17,7 @@ Check if any hive database already created using show databases command:
 
 `show databases;`
 
-`Create Hive Database:`
+## Create Hive Database:
 
 `create database dsu;`
 
