@@ -50,13 +50,13 @@ Use LOAD command to load CSV Data into pig variables. Note that, file should be 
 
 Filter out unwanted data.
 
-`raw_drivers = FILTER drivers BY >1;`
+`raw_drivers = FILTER drivers BY $0>1;`
 
 ## Get only driverId and name
 
 You can use FOREACH pig latin command to get only required columns.
 
-`drivers_details = FOREACH raw_drivers GENERATE  AS driverId,  AS name;`
+`drivers_details = FOREACH raw_drivers GENERATE $0 AS driverId, $1 AS name;`
 
 ## Load Timesheet CSV file
 
@@ -68,13 +68,13 @@ Load timesheet.csv into pig variable
 
 Just like above step filter out unwanted data
 
-`raw_timesheet = FILTER timesheet by >1;`
+`raw_timesheet = FILTER timesheet by $0>1;`
 
 ## Get only required columns
 
 Get only driverId, hours_logged, miles_logged
 
-`timesheet_logged = FOREACH raw_timesheet GENERATE  AS driverId,  AS hours_logged,  AS miles_logged;`
+`timesheet_logged = FOREACH raw_timesheet GENERATE $0 AS driverId, $2 AS hours_logged, $3 AS miles_logged;`
 
 ## Pig Group By command
 
@@ -98,7 +98,7 @@ Pig Latin supports joining two data sets based on common columns
 
 `join_sum_logged = JOIN sum_logged by driverId, drivers_details by driverId;`
 
-`join_data = FOREACH join_sum_logged GENERATE  as driverId,  as name,  as hours_logged,  as miles_logged;`
+`join_data = FOREACH join_sum_logged GENERATE $0 as driverId, $4 as name, $1 as hours_logged, $2 as miles_logged;`
 
 ## Dump Result to Terminal
 
