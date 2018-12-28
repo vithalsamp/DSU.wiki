@@ -8,6 +8,7 @@ You can connect to hive by executing ‘hive’ command on terminal. You can als
 Or
 
 `Beeline`
+
 `beeline> !connect jdbc:hive2://`
 
 ## Hive Crete Database in Hive
@@ -15,7 +16,9 @@ You can use create database command to create new database on hive server. HiveQ
 Check if any hive database already created using show databases command:
 
 `show databases;`
+
 `Create Hive Database:`
+
 `create database dsu;`
 
 _Note: Try to create unique database. something like DSU_<your-name>_
