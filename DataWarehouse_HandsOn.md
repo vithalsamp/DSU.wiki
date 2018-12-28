@@ -79,10 +79,20 @@ We have create bunch of table structures for you. You can create those tables by
 
 `NEWTPCDS.ADMIN(ADMIN)=> \i tpcds.sql;`
 
+## Exist nzsql
+
+Now exit Netezza nzsql. Use below command to exit.
+
+`NEWTPCDS.ADMIN(ADMIN)=> \q`
+
 ## Load Data
 
 You have DDL's in place, now load data into Netezza Tables using nzload utility. Data files are preferably located at _/export/home/nz/datatpcds_.
 
+Navigate to location where data files are stored.
+
+`$ cd /export/home/nz/datatpcds`
+
 Load any one file into to respective table. For e.g. to load STORE table execute below command:
 
-`nzload  -db NEWTPCDS -t STORE -df store.dat -delim '|'`
+`$ nzload  -db NEWTPCDS -t STORE -df store.dat -delim '|'`
