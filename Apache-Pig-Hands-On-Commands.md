@@ -87,9 +87,7 @@ Group records by driverId
 Calculate some of hours_logged and miles_logged.
 
 `sum_logged = FOREACH grp_logged GENERATE group as driverId,`
-
 `SUM(timesheet_logged.hours_logged) as sum_hourslogged,`
-
 `SUM(timesheet_logged.miles_logged) as sum_mileslogged;`
 
 ## Join Two Data Sets
