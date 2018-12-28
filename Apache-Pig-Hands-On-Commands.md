@@ -1,5 +1,16 @@
 Apache Pig is a platform for analyzing large data sets that consists of a high-level language for expressing data analysis programs, coupled with infrastructure for evaluating these programs
 
+## Connect to Hadoop Cluster
+
+We will be using open source SSH client tool putty to connect to Hadoop cluster.
+
+Steps:
+
+* Open putty adn enter IP address of Hadoop cluster in HostName box and click on open button that will be enable by default. Note, let the port number be 22.
+* Select 'yes' if you get popup
+* Enter provided hadoop cluster username
+* Enter provided hadoop cluster Password 
+
 ## Running Pig
 
 You can run Pig in interactive mode using the Grunt shell. Invoke the Grunt shell using the "pig" command and then enter your Pig Latin statements and Pig commands interactively at the command line.
