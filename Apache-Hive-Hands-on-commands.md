@@ -1,5 +1,16 @@
 Apache hive is the data warehouse on top of hdfs. Hive use HiveQL to interact with the tables data. Hive provides two interactive shells Hive or beeline.  
 
+## Connect to Hadoop Cluster
+
+We will be using open source SSH client tool putty to connect to Hadoop cluster.
+
+Steps:
+
+* Open putty adn enter IP address of Hadoop cluster in HostName box and click on open button that will be enable by default. Note, let the port number be 22.
+* Select 'yes' if you get popup
+* Enter provided hadoop cluster username
+* Enter provided hadoop cluster Password 
+
 ## Connect to Hive
 You can connect to hive by executing ‘hive’ command on terminal. You can also use ‘beeline’ command if you have remote hiveserver2.
 
