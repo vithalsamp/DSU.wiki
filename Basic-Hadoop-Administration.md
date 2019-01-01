@@ -201,4 +201,4 @@ You can delete snapshot using below command.
 
 `hdfs dfs -deleteSnapshot /user/ubuntu/test_tab test_snap_1`
 
-This document explained, commonly used administration commands.
+This document explains, commonly used administration commands.
