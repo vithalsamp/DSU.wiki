@@ -111,4 +111,55 @@ Group name could be `hdfs`.
 
 `hdfs dfs -chown <username>:<groupname> /user/<username>`
 
+## File System Health Check
+
+You can check health of hdfs by using `fsck `command.
+
+`hdfs fsck /`
+
+Above commands checks the health of hdfs under '/'
+
+## Balancing HDFS
+
+Based on usage patter, number of data blocks across datanode may become unbalanced. 
+
+for example, one data node might contain more number of blocks then other data node and it may cause processing bottleneck for that particular node.
+
+You can use `hdfs balancer` command to balance block across different data node. 
+
+login as super user. i.e.
+
+`sudo su -hdfs`
+
+and then run balancer.
+
+`hdfs balancer`
+
+By default, balancer will continue to rebalance the node until the number of data blocks on all nodes are within 10% of each other.
+
+Alternatively, you can set threshold while re balancing.
+
+`hdfs balancer -threshold 5`
+
+## HDFS Safe Mode
+
+When namenode starts, it load latest file system state from the fsimage and then applies edit log file. It then waits for all datanode to report back their blocks. During this wait time, namenode stays in safe mode i.e. read only state. It leaves safe mode automatically after datanodes have reported that all blocks are available.
+
+Administrator can place HDFS on safe mode if he trying to debug some issue.
+
+`hdfs dfsadmin -safemode enter`
+
+Turn off safe mode
+
+`hdfs dfsadmin -safemode leave`
+
+If file system is corrupted, file system will not leave safe mode. You can check status using below command.
+
+`hdfs dfsadmin -safemode get`
+
+## Decommissioning HDFS Node
+
+If you need to remove datanode, you must decommission it. You can use Ambari UI to decommission data node.
+
+Hosts view > host > select decommission from drop down next to datanode
 
