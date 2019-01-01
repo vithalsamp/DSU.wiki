@@ -163,3 +163,38 @@ If you need to remove datanode, you must decommission it. You can use Ambari UI 
 
 Hosts view > host > select decommission from drop down next to datanode
 
+## HDFS Snapshots
+
+HDFS snapshots are read-only point in time copies of HDFS. Common example of snapshot could be data backup.
+
+Use below command to allow HDFS snapshot.
+
+`hdfs dfsadmin -allowSnapshot /user/ubuntu/path`
+
+For example,
+
+`hdfs@node1:~$ hdfs dfsadmin -allowSnapshot /user/ubuntu/test_tab`
+
+`Allowing snaphot on /user/ubuntu/test_tab succeeded`
+
+create snapshot using below command.
+
+ hdfs dfs -createSnapshot /user/ubuntu/path <name of snapshot>
+
+for example,
+
+`hdfs@node1:~$ hdfs dfs -createSnapshot /user/ubuntu/test_tab test_snap_1`
+
+`Created snapshot /user/ubuntu/test_tab/.snapshot/test_snap_1`
+
+Go to namenode UI and check snapshot.
+
+In case of original file is deleted, that can be restored using snapshot.
+
+`hdfs dfs -cp /user/ubuntu/test_tab/.snapshot/test_snap_1 /user/ubuntu/test_tab`
+
+You can delete snapshot using below command.
+
+`hdfs dfs -deleteSnapshot /user/ubuntu/test_tab test_snap_1`
+
+This document explained, commonly used administration commands.
