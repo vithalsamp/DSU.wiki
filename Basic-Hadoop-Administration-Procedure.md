@@ -54,3 +54,32 @@ You can manage YARN jobs using `yarn application` command.
 
 Above command will display usage of `yarn application` command.
 
+## Setting Container Memory
+
+YARN manages application resource containers over the entire cluster.
+
+Container memory can be set by using adding below properties to **yarn-site.xml** file.
+
+* **yarn.nodemanager.resource.memory-mb** : amount of memory NodeManger can use for container.
+* **scheduler.minimum-allocation-mb** : Smallest container allowed by the ResourceManager (default 1024MB).
+* **yarn.maximum-allocation-mb** : Largest container allowed by the ResourceManager (default 8192 MB).
+
+## Setting Container Cores
+
+You can set number of cores for container using following properties in **yarn-site.xml**.
+
+* **yarn.scheduler.minimum-allocation-vcores** : Minimum virtual CPU core allocation for container. Default 1.
+* **yarn.scheduler.maximum-allocation-vcores** : Minimum virtual CPU core allocation for container. Default 32.
+* **yarn.nodemanager.resource.cpu-vcores** : Number of CPU cores that can be allocation to container. Default 8.
+
+## Setting MapReduce Properties
+
+Map and Reduce container properties can be set by adding following properties in **mapred-site.xml** file.
+
+* **mapred.child.java.opts** : Provides larger or smaller heap size for child jvms of maps
+* **mapreduce.map.memory.mb** : Resource limit for maps. Default 1536 MB.
+* **mapreduce.reduce.memory.mb** : Larger heap size for child jvms of maps. Default 3072 MB.
+* **mapreduce.reduce.java.opts** : Provides larger or smaller heap size for child reducers
+
+# Basic HDFS Administration
+
