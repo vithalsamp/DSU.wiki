@@ -83,3 +83,32 @@ Map and Reduce container properties can be set by adding following properties in
 
 # Basic HDFS Administration
 
+Basic HDFS administration commands are explained below
+
+## The NamedNode UI
+
+There are many ways you can monitor health of HDFS. One of the easy way is through NamedNode user interface. UI is available at port 50070.
+
+`http://localhost:50070`
+
+Replace localhost with you actual NamedNode IP address.
+
+You can alternatively check HDFS health from Ambari as well.
+
+## Adding Users to HDFS
+
+1. You can add new user to HDFS using `useradd` command.
+ 
+`useradd -G <groupname> < username>`
+
+Group name could be `hdfs`.
+
+2. Create new username directory
+
+`hdfs dfs -mkdir /user/<username>`
+
+3. Provide account ownership to that user
+
+`hdfs dfs -chown <username>:<groupname> /user/<username>`
+
+
