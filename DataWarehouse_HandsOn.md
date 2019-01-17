@@ -35,7 +35,7 @@ You can list all the databases available on Netezza by executing \l on Netezza t
 
 You can use CREATE DATABASE command to create database in Netezza appliance.
 
-`SYSTEM.ADMIN(ADMIN)=> create database NEWTPCDS;`
+`SYSTEM.ADMIN(ADMIN)=> create database NEWTPCDS;` # probably replace NEWTPCDS with your first name to make DB unique
 
 ## Connect to DataBase
 
