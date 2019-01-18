@@ -53,6 +53,8 @@ or
 
 ## Load driver CSV data into Pig Variable
 
+Go to `/home/ubuntu/pig/driver_data` directory
+
 Use LOAD command to load CSV Data into pig variables. Note that, file should be present in local directory.
 
 `drivers = LOAD '/home/ubuntu/pig/driver_data/drivers.csv' USING PigStorage(',');`
