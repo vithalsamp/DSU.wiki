@@ -183,7 +183,7 @@ For example,
 
 create snapshot using below command.
 
- hdfs dfs -createSnapshot /user/ubuntu/path <name of snapshot>
+` hdfs dfs -createSnapshot /user/ubuntu/path <name of snapshot>`
 
 for example,
 
