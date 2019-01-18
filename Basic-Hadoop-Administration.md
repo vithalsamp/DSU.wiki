@@ -18,7 +18,7 @@ Other application tools like Hive, Spark, Map-Reduce have their own management a
 * **mapred-default.xml** : _Properties for YARN mapReduce properties_
 * **yarn-default.xml** : _YARN properties_
 
-Yo can use locate file using below command.
+You can use locate file using below command.
 
 `locate yarn-default.xml`
 
